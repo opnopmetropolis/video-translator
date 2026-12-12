@@ -8,6 +8,7 @@ on:
       - packaging/**
       - .github/workflows/build-windows.yml
       - translate.py
+      - gpu_runtime.py
       - gui.py
       - requirements.txt
 
@@ -47,6 +48,33 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit 1 }
           if (!(Test-Path "sample.en.srt")) { exit 1 }
           if ((Get-Item "sample.en.srt").Length -eq 0) { exit 1 }
+
+      - name: Build installer
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc packaging/installer.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Test installation
+        run: |
+          $target = Join-Path $env:RUNNER_TEMP "VideoTranslator"
+          $setup = Start-Process `
+            -FilePath ".\dist-installer\VideoTranslator-Setup-x64.exe" `
+            -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/DIR=`"$target`"") `
+            -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { exit 1 }
+          & "$target\translate.exe" --help
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Upload installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: VideoTranslator-Installer-x64
+          path: dist-installer/VideoTranslator-Setup-x64.exe
+          if-no-files-found: error
 
       - name: Upload application
         uses: actions/upload-artifact@v4

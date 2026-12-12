@@ -1,20 +1,9 @@
 from pathlib import Path
 import argparse
 import time
-import os
-import sysconfig
+from gpu_runtime import configure_dlls, install_gpu
 
-_dll_handles = []
-
-if os.name == "nt":
-    nvidia = Path(sysconfig.get_path("purelib")) / "nvidia"
-
-    for component in ("cublas", "cudnn", "cuda_runtime"):
-        for directory in ("bin", "lib"):
-            path = nvidia / component / directory
-            if path.is_dir():
-                _dll_handles.append(os.add_dll_directory(str(path)))
-                os.environ["PATH"] = str(path) + os.pathsep + os.environ.get("PATH", "")
+configure_dlls()
 
 import ctranslate2
 from faster_whisper import WhisperModel
@@ -244,7 +233,11 @@ def main():
     parser.add_argument("--model", choices=MODELS, default="small")
     parser.add_argument("--language", choices=LANGUAGES, default="both")
     parser.add_argument("--device", choices=("auto", "cpu", "cuda"), default="auto")
+    parser.add_argument("--install-gpu", action="store_true")
     args = parser.parse_args()
+
+    if args.install_gpu:
+        return install_gpu()
 
     try:
         videos = list(args.videos)

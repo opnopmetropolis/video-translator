@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+*.srt
+*.wav
+*.mp4
+*.mkv
+*.ts
+models/
+
+.tools/
+
+*.part
+
+*.zip

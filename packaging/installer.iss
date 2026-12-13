@@ -1,7 +1,7 @@
 [Setup]
 AppId=VideoTranslator
 AppName=Video Translator
-AppVersion=0.1.0-beta
+AppVersion=0.1.1-beta
 AppPublisher=opnopmetropolis
 DefaultDirName={localappdata}\Programs\VideoTranslator
 DefaultGroupName=Video Translator

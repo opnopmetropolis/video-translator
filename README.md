@@ -77,19 +77,12 @@ Models are downloaded automatically and cached locally.
 
 Subtitles are saved alongside the source video as filename.en.srt.
 
-Existing English subtitles are replaced after successful processing. Source videos are not modified. Folder processing is non-recursive.
+Existing English subtitles are replaced after successful processing. Source videos are not modified.
 
 ## Privacy
 
 All speech recognition and translation are performed locally. Internet access is required for installation and initial model downloads.
 
-## Project Status
-
-Beta.
-
-Linux CPU inference has been tested. Windows dependency resolution has been verified, but actual Windows installation and GPU inference remain untested.
-
-Language filtering may be imperfect in recordings containing mixed-language sentences.
 
 ## Dependencies
 

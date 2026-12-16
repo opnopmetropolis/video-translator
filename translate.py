@@ -86,7 +86,7 @@ def load_model(model_name, device, log=print):
 
 
 def create_subtitles(model, video, language, log=print, progress=None):
-    output = video.with_suffix(".en.srt")
+    output = video.with_name(video.name + ".srt")
     temporary = None
     spanish_only = language == "es"
     audio = decode_audio(str(video), sampling_rate=16000) if spanish_only else None
@@ -174,7 +174,7 @@ def process_videos(
     languages = LANGUAGES[language]
 
     outputs = [
-        video.with_suffix(".en.srt")
+        video.with_name(video.name + ".srt")
         for video in videos
         for lang in languages
     ]

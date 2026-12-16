@@ -75,7 +75,7 @@ Models are downloaded automatically and cached locally.
 
 ## Output
 
-Subtitles are saved alongside the source video as filename.en.srt.
+Subtitles are saved alongside the source video as filename.mp4.srt.
 
 Existing English subtitles are replaced after successful processing. Source videos are not modified.
 
